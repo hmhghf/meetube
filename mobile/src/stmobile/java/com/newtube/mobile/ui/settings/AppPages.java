@@ -1026,7 +1026,8 @@ public final class AppPages {
                         com.newtube.mobile.ui.common.Glass.GLASS_PROFILE_SOFT)
                 .bind(() -> com.newtube.mobile.ui.common.Glass.glassProfile(context),
                         profile -> com.newtube.mobile.ui.common.Glass.setGlassProfile(context, profile))
-                .needsRestart(), 72, Tiles.FX_GLASS));
+                .needsRestart(), 72,
+                Tiles.FX_GLASS, Tiles.FX_GLASS, Tiles.FX_GLASS));
 
         // MEETUBE(progress glow): the light at the head of the seek bar and the cards' watched line.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_progress_glow),
