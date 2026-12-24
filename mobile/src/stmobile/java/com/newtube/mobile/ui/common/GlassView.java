@@ -185,6 +185,8 @@ public class GlassView extends FrameLayout {
     private int mRecordedY = Integer.MIN_VALUE;
     private int mEffectW;
     private int mEffectH;
+    private int mEffectProfile = -1;
+    private int mAppliedProfile = -1;
     private int mReachTop;
     private int mReachBottom;
 
@@ -528,8 +530,50 @@ public class GlassView extends FrameLayout {
         }
     }
 
+    private void updateProfileAppearance() {
+        int profile = glassProfile();
+        if (profile == mAppliedProfile) return;
+
+        mAppliedProfile = profile;
+        mNoisePaint.setAlpha(profileNoiseAlpha());
+
+        int w = getWidth();
+        int h = getHeight();
+
+        if (w > 0 && h > 0) {
+            mReflectionPaint.setShader(new LinearGradient(
+                    0, 0, w, h,
+                    new int[] {
+                            reflectionColor(0x18FFFFFF),
+                            reflectionColor(0x00FFFFFF),
+                            reflectionColor(0x0CFFFFFF),
+                            reflectionColor(0x00FFFFFF),
+                            reflectionColor(0x12FFFFFF)
+                    },
+                    new float[] {0f, 0.22f, 0.50f, 0.78f, 1f},
+                    Shader.TileMode.CLAMP));
+
+            mReflectionSecondaryPaint.setShader(new LinearGradient(
+                    w, 0, 0, h,
+                    new int[] {
+                            reflectionColor(0x00FFFFFF),
+                            reflectionColor(0x0AFFFFFF),
+                            reflectionColor(0x00FFFFFF),
+                            reflectionColor(0x08FFFFFF),
+                            reflectionColor(0x00FFFFFF)
+                    },
+                    new float[] {0f, 0.25f, 0.50f, 0.76f, 1f},
+                    Shader.TileMode.CLAMP));
+        }
+
+        mEffectW = -1;
+        invalidate();
+    }
+
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
+        updateProfileAppearance();
+
         if (!mGlassShown || frostAlpha == 0) {
             super.onDraw(canvas);
             return;
@@ -582,9 +626,11 @@ public class GlassView extends FrameLayout {
         int h = getHeight();
         int s = mLiquid ? 1 : mScale;
         node.setPosition(0, 0, (w + s - 1) / s, (h + mReachTop + mReachBottom + s - 1) / s);
-        if (w != mEffectW || h != mEffectH) {
+        int profile = glassProfile();
+        if (w != mEffectW || h != mEffectH || profile != mEffectProfile) {
             mEffectW = w;
             mEffectH = h;
+            mEffectProfile = profile;
             node.setRenderEffect(effect(w, h));
         }
         Canvas recording = node.beginRecording();
