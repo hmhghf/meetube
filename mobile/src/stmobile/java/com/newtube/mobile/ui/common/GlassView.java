@@ -256,7 +256,7 @@ public class GlassView extends FrameLayout {
         setClipToOutline(true);
 
         mNoisePaint.setShader(new BitmapShader(noise(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
-        mNoisePaint.setAlpha(NOISE_ALPHA);
+        mNoisePaint.setAlpha(profileNoiseAlpha());
         setUpRim(mRimPaint, mDensity);
     }
 
@@ -496,16 +496,16 @@ public class GlassView extends FrameLayout {
             mReflectionPaint.setShader(new LinearGradient(
                     0, 0, w, h,
                     new int[] {
-                            0x18FFFFFF, 0x00FFFFFF, 0x0CFFFFFF,
-                            0x00FFFFFF, 0x12FFFFFF
+                            reflectionColor(0x18FFFFFF), reflectionColor(0x00FFFFFF), reflectionColor(0x0CFFFFFF),
+                            reflectionColor(0x00FFFFFF), reflectionColor(0x12FFFFFF)
                     },
                     new float[] {0f, 0.22f, 0.50f, 0.78f, 1f},
                     Shader.TileMode.CLAMP));
             mReflectionSecondaryPaint.setShader(new LinearGradient(
                     w, 0, 0, h,
                     new int[] {
-                            0x00FFFFFF, 0x0AFFFFFF,
-                            0x00FFFFFF, 0x08FFFFFF, 0x00FFFFFF
+                            reflectionColor(0x00FFFFFF), reflectionColor(0x0AFFFFFF),
+                            reflectionColor(0x00FFFFFF), reflectionColor(0x08FFFFFF), reflectionColor(0x00FFFFFF)
                     },
                     new float[] {0f, 0.25f, 0.50f, 0.76f, 1f},
                     Shader.TileMode.CLAMP));
@@ -610,7 +610,7 @@ public class GlassView extends FrameLayout {
     private RenderEffect effect(int w, int h) {
         float blur = mBlurDp * mDensity / (mLiquid ? 1 : mScale);
         ColorMatrix saturate = new ColorMatrix();
-        saturate.setSaturation(SATURATION);
+        saturate.setSaturation(profileSaturation());
         RenderEffect frost = RenderEffect.createBlurEffect(blur, blur,
                 RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(saturate)), Shader.TileMode.CLAMP);
         if (fadesInNode()) {
@@ -628,8 +628,8 @@ public class GlassView extends FrameLayout {
         RuntimeShader lens = (RuntimeShader) mLens;
         lens.setFloatUniform("size", w, h);
         lens.setFloatUniform("radius", radius(w, h));
-        lens.setFloatUniform("refractionHeight", REFRACTION_HEIGHT_DP * mDensity);
-        lens.setFloatUniform("refractionAmount", -REFRACTION_AMOUNT_DP * mDensity);
+        lens.setFloatUniform("refractionHeight", profileRefractionHeight() * mDensity);
+        lens.setFloatUniform("refractionAmount", -profileRefractionAmount() * mDensity);
         lens.setFloatUniform("depthEffect", 1f);
         lens.setFloatUniform("chromaticAberration", 1f);
         return RenderEffect.createChainEffect(RenderEffect.createRuntimeShaderEffect(lens, "content"), frost);
@@ -649,6 +649,52 @@ public class GlassView extends FrameLayout {
     private static void setHighlight(RuntimeShader shader, int w, int h, float radius) {
         shader.setFloatUniform("size", w, h);
         shader.setFloatUniform("radius", radius);
+    }
+
+
+    private int glassProfile() {
+        return Glass.glassProfile(getContext());
+    }
+
+    private float profileSaturation() {
+        switch (glassProfile()) {
+            case Glass.GLASS_PROFILE_CRYSTAL: return 1.40f;
+            case Glass.GLASS_PROFILE_SOFT: return 1.08f;
+            default: return SATURATION;
+        }
+    }
+
+    private float profileRefractionHeight() {
+        switch (glassProfile()) {
+            case Glass.GLASS_PROFILE_CRYSTAL: return 20f;
+            case Glass.GLASS_PROFILE_SOFT: return 12f;
+            default: return REFRACTION_HEIGHT_DP;
+        }
+    }
+
+    private float profileRefractionAmount() {
+        switch (glassProfile()) {
+            case Glass.GLASS_PROFILE_CRYSTAL: return 20f;
+            case Glass.GLASS_PROFILE_SOFT: return 9f;
+            default: return REFRACTION_AMOUNT_DP;
+        }
+    }
+
+    private int profileNoiseAlpha() {
+        switch (glassProfile()) {
+            case Glass.GLASS_PROFILE_CRYSTAL: return 9;
+            case Glass.GLASS_PROFILE_SOFT: return 3;
+            default: return NOISE_ALPHA;
+        }
+    }
+
+    private int reflectionColor(int color) {
+        int profile = glassProfile();
+        float multiplier = profile == Glass.GLASS_PROFILE_CRYSTAL ? 1.25f
+                : profile == Glass.GLASS_PROFILE_SOFT ? 0.65f : 1f;
+        int alpha = (color >>> 24) & 0xFF;
+        int scaled = Math.min(255, Math.round(alpha * multiplier));
+        return (color & 0x00FFFFFF) | (scaled << 24);
     }
 
     private float radius(int w, int h) {

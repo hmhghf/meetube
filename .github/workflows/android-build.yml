@@ -44,7 +44,7 @@ jobs:
       - name: Install Android SDK and NDK
         run: |
           sdkmanager --install \
-            "platforms;android-36" \
+            "platforms;android-37" \
             "ndk;21.0.6113669"
 
       # 6. Accept Android licenses

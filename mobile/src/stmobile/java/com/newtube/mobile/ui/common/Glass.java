@@ -6,6 +6,7 @@ import android.view.View;
 public final class Glass {
     private static final String PREFS = "meetube_app";
     private static final String KEY_LIQUID = "liquid_glass";
+    private static final String KEY_GLASS_PROFILE = "glass_profile";
     private static final String KEY_PLAYER_FROST = "player_frost"; // before Player buttons: read once, as its default
     private static final String KEY_PLAYER_BUTTONS = "player_buttons";
 
@@ -20,6 +21,27 @@ public final class Glass {
 
     public static void setLiquid(android.content.Context context, boolean on) {
         context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean(KEY_LIQUID, on).apply();
+    }
+
+
+    /** Liquid Glass rendering profiles. Balanced preserves the original appearance. */
+    public static final int GLASS_PROFILE_BALANCED = 0;
+    public static final int GLASS_PROFILE_CRYSTAL = 1;
+    public static final int GLASS_PROFILE_SOFT = 2;
+
+    public static int glassProfile(android.content.Context context) {
+        int profile = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+                .getInt(KEY_GLASS_PROFILE, GLASS_PROFILE_BALANCED);
+        return profile >= GLASS_PROFILE_BALANCED && profile <= GLASS_PROFILE_SOFT
+                ? profile : GLASS_PROFILE_BALANCED;
+    }
+
+    public static void setGlassProfile(android.content.Context context, int profile) {
+        if (profile < GLASS_PROFILE_BALANCED || profile > GLASS_PROFILE_SOFT) {
+            profile = GLASS_PROFILE_BALANCED;
+        }
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+                .edit().putInt(KEY_GLASS_PROFILE, profile).apply();
     }
 
     /** The Player buttons setting's two looks for the controls over a video (and a short's). */

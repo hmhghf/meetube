@@ -1013,6 +1013,21 @@ public final class AppPages {
                 () -> com.newtube.mobile.ui.common.Glass.isLiquid(context),
                 on -> com.newtube.mobile.ui.common.Glass.setLiquid(context, on)).needsRestart(), Tiles.FX_GLASS));
 
+        rows.add(Tiles.of(SettingsRow.<Integer>choice(
+                context.getString(R.string.mobile_settings_glass_profile))
+                .option(context.getString(R.string.mobile_settings_glass_balanced),
+                        context.getString(R.string.mobile_settings_glass_balanced_desc),
+                        com.newtube.mobile.ui.common.Glass.GLASS_PROFILE_BALANCED)
+                .option(context.getString(R.string.mobile_settings_glass_crystal),
+                        context.getString(R.string.mobile_settings_glass_crystal_desc),
+                        com.newtube.mobile.ui.common.Glass.GLASS_PROFILE_CRYSTAL)
+                .option(context.getString(R.string.mobile_settings_glass_soft),
+                        context.getString(R.string.mobile_settings_glass_soft_desc),
+                        com.newtube.mobile.ui.common.Glass.GLASS_PROFILE_SOFT)
+                .bind(() -> com.newtube.mobile.ui.common.Glass.glassProfile(context),
+                        profile -> com.newtube.mobile.ui.common.Glass.setGlassProfile(context, profile))
+                .needsRestart(), 72, Tiles.FX_GLASS));
+
         // MEETUBE(progress glow): the light at the head of the seek bar and the cards' watched line.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_progress_glow),
                 context.getString(R.string.mobile_settings_progress_glow_summary),

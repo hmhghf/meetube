@@ -218,6 +218,13 @@
     <string name="mobile_settings_24_hour_summary">For the start times of premieres and live streams</string>
     <string name="mobile_settings_liquid_glass">Liquid glass</string>
     <string name="mobile_settings_liquid_glass_summary">Lens, light and grain on the glass bars. Off: a plain frosted blur that is easier on the battery</string>
+    <string name="mobile_settings_glass_profile">Glass profile</string>
+    <string name="mobile_settings_glass_balanced">Balanced</string>
+    <string name="mobile_settings_glass_balanced_desc">Original Liquid Glass appearance</string>
+    <string name="mobile_settings_glass_crystal">Crystal</string>
+    <string name="mobile_settings_glass_crystal_desc">Stronger lens refraction, reflections and grain</string>
+    <string name="mobile_settings_glass_soft">Soft</string>
+    <string name="mobile_settings_glass_soft_desc">Gentler refraction, reflections and grain</string>
     <string name="mobile_settings_indian_counts">Lakh and crore counts</string>
     <string name="mobile_settings_indian_counts_summary">Views and likes as 2.5 lakh and 1.2 crore instead of 250K and 12M</string>
 

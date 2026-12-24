@@ -146,6 +146,13 @@
     <string name="mobile_settings_24_hour_summary">Cho thời gian bắt đầu của buổi công chiếu và phát trực tiếp</string>
     <string name="mobile_settings_liquid_glass">Kính lỏng</string>
     <string name="mobile_settings_liquid_glass_summary">Hiệu ứng thấu kính, ánh sáng và hạt mịn trên thanh kính. Tắt đi sẽ dùng lớp mờ đơn giản, nhẹ pin hơn</string>
+    <string name="mobile_settings_glass_profile">Kiểu kính</string>
+    <string name="mobile_settings_glass_balanced">Cân bằng</string>
+    <string name="mobile_settings_glass_balanced_desc">Giữ nguyên hiệu ứng Liquid Glass ban đầu</string>
+    <string name="mobile_settings_glass_crystal">Pha lê</string>
+    <string name="mobile_settings_glass_crystal_desc">Tăng khúc xạ, phản chiếu và hạt kính</string>
+    <string name="mobile_settings_glass_soft">Dịu nhẹ</string>
+    <string name="mobile_settings_glass_soft_desc">Giảm khúc xạ, phản chiếu và hạt kính</string>
     <string name="mobile_settings_indian_counts">Đếm kiểu Lakh và Crore</string>
     <string name="mobile_settings_indian_counts_summary">Hiển thị lượt xem và lượt thích là 2.5 lakh và 1.2 crore thay vì 250K và 12M</string>
 
