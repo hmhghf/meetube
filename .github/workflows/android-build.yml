@@ -44,8 +44,13 @@ jobs:
       - name: Install Android SDK and NDK
         run: |
           sdkmanager --install \
-            "platforms;android-37" \
+            "platforms;android-37.0" \
             "ndk;21.0.6113669"
+
+          # Android 37.0 compatibility alias for Gradle
+          if [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
+            ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
+          fi
 
       # 6. Accept Android licenses
       - name: Accept Android licenses
